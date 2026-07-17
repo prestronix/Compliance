@@ -1,7 +1,7 @@
 // lib/gemini.ts
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const GEMINI_MODEL = "gemini-1.5-flash";
+const GEMINI_MODEL = "gemini-1.5-flash-latest";
 const SYSTEM_INSTRUCTION = `You are a Healthcare Population Health and Member Engagement Analyst. \
 Review this policy update. Extract the 'Sector' (Medicare, Medicaid, or Commercial). \
 Determine the 'Impact Area' strictly from these options: Omnichannel Compliance, \
@@ -178,11 +178,32 @@ export async function deduplicateNews(articles: {title: string, link: string, sn
     const cleaned = text.replace(/^```[a-z]*\\n?/i, "").replace(/\\n?```$/i, "").trim();
     return JSON.parse(cleaned) as DedupedNews[];
   } catch (err) {
-    console.error("[gemini] Deduplication failed, falling back to raw list", err);
-    return articles.map(a => ({
-      title: a.title,
-      summary: (a.snippet || a.title).substring(0, 300) + "...",
-      original_url: a.link
-    }));
+    console.error("[gemini] Deduplication failed, falling back to manual string deduplication", err);
+    // Manual fallback deduplication based on shared keywords
+    const deduped: DedupedNews[] = [];
+    
+    for (const article of articles) {
+      const words = article.title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter(w => w.length > 4);
+      let isDuplicate = false;
+      
+      for (const existing of deduped) {
+        const existingWords = existing.title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter(w => w.length > 4);
+        // If they share at least 2 significant words, consider them the same event
+        const overlap = words.filter(w => existingWords.includes(w)).length;
+        if (overlap >= 2) {
+          isDuplicate = true;
+          break;
+        }
+      }
+      
+      if (!isDuplicate) {
+        deduped.push({
+          title: article.title,
+          summary: (article.snippet || article.title).substring(0, 300) + "...",
+          original_url: article.link
+        });
+      }
+    }
+    return deduped;
   }
 }
