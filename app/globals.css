@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design Tokens — Dark mode only (compliance dashboard)
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --background: 222 47% 5%;
+  --foreground: 210 40% 96%;
+
+  --card: 222 40% 8%;
+  --card-foreground: 210 40% 96%;
+
+  --border: 217 33% 14%;
+  --input: 217 33% 14%;
+  --ring: 217 91% 60%;
+
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 5%;
+
+  --secondary: 217 33% 14%;
+  --secondary-foreground: 210 40% 80%;
+
+  --muted: 217 33% 12%;
+  --muted-foreground: 215 20% 55%;
+
+  --accent: 217 33% 14%;
+  --accent-foreground: 210 40% 96%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --radius: 0.75rem;
+
+  --font-inter: "Inter", system-ui, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base Reset
+───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-inter);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(217 91% 60% / 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 80%, hsl(280 70% 55% / 0.05), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utilities
+───────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Glass morphism card surface */
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  /* Subtle glow ring on hover */
+  .glow-hover {
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  }
+  .glow-hover:hover {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.35),
+                0 8px 32px -8px hsl(var(--primary) / 0.2);
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.3);
+  }
+
+  /* Shimmer skeleton loader */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--muted) / 0.6) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(217 91% 72%), hsl(280 70% 72%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Staggered fade-in-up for feed cards */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.10s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.20s; }
+  .stagger-5 { animation-delay: 0.25s; }
+
+  /* Sector colours */
+  .sector-medicare {
+    color: hsl(217 91% 68%);
+    background: hsl(217 91% 60% / 0.12);
+    border-color: hsl(217 91% 60% / 0.30);
+  }
+  .sector-medicaid {
+    color: hsl(158 64% 52%);
+    background: hsl(158 64% 52% / 0.12);
+    border-color: hsl(158 64% 52% / 0.30);
+  }
+  .sector-commercial {
+    color: hsl(270 67% 72%);
+    background: hsl(270 67% 65% / 0.12);
+    border-color: hsl(270 67% 65% / 0.30);
+  }
+
+  /* Impact area colours */
+  .impact-omnichannel {
+    color: hsl(36 97% 65%);
+    background: hsl(36 97% 65% / 0.10);
+    border-color: hsl(36 97% 65% / 0.28);
+  }
+  .impact-star {
+    color: hsl(48 96% 58%);
+    background: hsl(48 96% 58% / 0.10);
+    border-color: hsl(48 96% 58% / 0.28);
+  }
+  .impact-redeterminations {
+    color: hsl(335 80% 65%);
+    background: hsl(335 80% 65% / 0.10);
+    border-color: hsl(335 80% 65% / 0.28);
+  }
+  .impact-sdoh {
+    color: hsl(190 80% 58%);
+    background: hsl(190 80% 58% / 0.10);
+    border-color: hsl(190 80% 58% / 0.28);
+  }
+  .impact-hra {
+    color: hsl(120 55% 58%);
+    background: hsl(120 55% 58% / 0.10);
+    border-color: hsl(120 55% 58% / 0.28);
+  }
+}
