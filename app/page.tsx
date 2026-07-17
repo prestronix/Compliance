@@ -9,6 +9,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { Suspense } from "react";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+
+export const dynamic = "force-dynamic";
+
 import type { Alert, Sector, EngagementImpact } from "@/types/alert";
 import { AlertCard } from "@/components/AlertCard";
 import { FilterBar } from "@/components/FilterBar";
