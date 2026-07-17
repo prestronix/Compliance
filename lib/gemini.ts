@@ -120,7 +120,9 @@ If discard is true, you may leave sector, engagement_impact, and summary as empt
     content.includes("sdoh") ||
     content.includes("prior authorization") ||
     content.includes("medicare advantage") ||
-    content.includes("medicaid managed care");
+    content.includes("medicaid managed care") ||
+    content.includes("medicare") ||
+    content.includes("medicaid");
 
   if (!isRelevant) {
     return null; // Discard noise (like generic meetings or OMB notices)
