@@ -1,7 +1,7 @@
 // lib/gemini.ts
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const GEMINI_MODEL = "gemini-2.0-flash-lite";
+const GEMINI_MODEL = "gemini-1.5-flash";
 const SYSTEM_INSTRUCTION = `You are a Healthcare Population Health and Member Engagement Analyst. \
 Review this policy update. Extract the 'Sector' (Medicare, Medicaid, or Commercial). \
 Determine the 'Impact Area' strictly from these options: Omnichannel Compliance, \
